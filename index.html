@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>暮らしデスク × LINE LIFF 専用モック v2</title>
+<title>暮らしデスク × LINE LIFF 専用モック v3</title>
 <style>
   :root {
     --bg: #0f0f10;
@@ -465,6 +465,119 @@
   .appliance-state { font-size: 11.5px; color: var(--ink-2); }
   .appliance.is-on .appliance-state { color: var(--accent); font-weight: 600; }
 
+  
+  /* ── Calendar (Week / Month / Free-share) ── */
+  .cal-seg {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 4px;
+    background: var(--paper);
+    border: 1px solid var(--line-2);
+    border-radius: 10px;
+    padding: 3px;
+  }
+  .cal-seg button {
+    border: 0;
+    background: transparent;
+    color: var(--ink-2);
+    font-family: var(--font);
+    font-size: 12px;
+    padding: 6px 4px;
+    border-radius: 7px;
+    cursor: pointer;
+  }
+  .cal-seg button.active {
+    background: var(--raised-hover);
+    color: var(--ink);
+    font-weight: 600;
+  }
+  .cal-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  .cal-nav-title { font-size: 13px; font-weight: 600; color: var(--ink); }
+  .cal-nav-btns { display: flex; gap: 4px; }
+  .week-strip {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 4px;
+  }
+  .day-pill {
+    border: 1px solid var(--line-1);
+    background: var(--paper);
+    border-radius: 10px;
+    padding: 6px 2px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    color: var(--ink);
+    font-family: var(--font);
+  }
+  .day-pill:hover { border-color: var(--line-3); }
+  .day-pill.selected {
+    border-color: var(--accent);
+    background: rgb(224 164 88 / .12);
+  }
+  .day-pill.is-today .day-num { color: var(--accent); font-weight: 700; }
+  .day-wd { font-size: 10px; color: var(--ink-3); }
+  .day-num { font-size: 13px; font-weight: 600; }
+  .day-dots { display: flex; gap: 2px; min-height: 5px; align-items: center; }
+  .day-dot { width: 4px; height: 4px; border-radius: 50%; }
+
+  .month-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 3px;
+  }
+  .month-wd { text-align: center; font-size: 10.5px; color: var(--ink-3); padding: 2px 0 4px; }
+  .month-cell {
+    border: 1px solid var(--line-1);
+    background: var(--paper);
+    border-radius: 8px;
+    min-height: 44px;
+    padding: 4px 2px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    color: var(--ink);
+    font-family: var(--font);
+  }
+  .month-cell.muted { opacity: .38; }
+  .month-cell.selected { border-color: var(--accent); background: rgb(224 164 88 / .13); }
+  .month-cell.is-today .day-num { color: var(--accent); }
+  .month-cnt { font-size: 9.5px; color: var(--ink-3); }
+
+  .ev-row {
+    display: flex;
+    gap: 9px;
+    align-items: stretch;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--line-1);
+  }
+  .ev-row:last-child { border-bottom: 0; padding-bottom: 2px; }
+  .ev-bar { width: 3px; border-radius: 2px; flex: none; }
+  .ev-time { width: 44px; flex: none; font-size: 11.5px; color: var(--ink-2); line-height: 1.35; }
+  .ev-time span { display: block; font-size: 10.5px; color: var(--ink-3); }
+  .ev-main { flex: 1; min-width: 0; }
+  .ev-title { font-size: 13px; font-weight: 600; color: var(--ink); line-height: 1.35; }
+  .ev-meta { font-size: 11px; color: var(--ink-3); margin-top: 2px; }
+  .ev-badge {
+    display: inline-block;
+    margin-left: 5px;
+    font-size: 10px;
+    padding: 1px 5px;
+    border-radius: 4px;
+    background: rgb(229 72 77 / .15);
+    color: var(--danger);
+    font-weight: 600;
+  }
+
   /* ── ShareTargetPicker Modal (LINE Native Simulation) ── */
   .picker-overlay {
     position: absolute;
@@ -542,7 +655,7 @@
 <body>
   <header class="stage-head">
     <div>
-      <h1>暮らしデスク × LINE LIFF 専用モック（v2）</h1>
+      <h1>暮らしデスク × LINE LIFF 専用モック（v3）</h1>
       <p class="stage-sub">1タップで終わる緊急通知はトークで完結。編集・複数処理・LINE友達送信（空き日程・割り勘・帰宅連絡）は LIFF で完結します。</p>
     </div>
     <button type="button" class="btn" id="reset-all">初期状態に戻す</button>
@@ -615,7 +728,7 @@
 
         <div class="rich-menu">
           <button type="button" class="rich-btn" data-open-liff="triage">さばく<span>承認・Pulse</span></button>
-          <button type="button" class="rich-btn" data-open-liff="today">今日<span>予定・追加</span></button>
+          <button type="button" class="rich-btn" data-open-liff="today">カレンダー<span>週・月・空き</span></button>
           <button type="button" class="rich-btn" data-open-liff="money">お金<span>割り勘送信</span></button>
           <button type="button" class="rich-btn" data-open-liff="home">おうち<span>帰宅マクロ</span></button>
         </div>
@@ -661,18 +774,55 @@ const INIT_STATE = () => ({
       type: "event_proposal", editing: false,
     },
   ],
-  // 2. 今日（タイムライン + 空き日程LINE送信 + 5秒クイック追加）
-  events: [
-    { time: "15:30", title: "定例ミーティング", tag: "会議室" },
-    { time: "18:30", title: "勉強会", tag: "" },
-    { time: "20:00", title: "サンプル作業会", tag: "優先" },
-  ],
+  // 2. カレンダー（週・月・空き日程LINE送信 + 5秒クイック追加）
+  calView: "week", // week | month | free
+  selectedDay: "2026-12-23",
+  weekOffset: 0,
+  freeFilter: "all", // all | day | night
+  eventsByDay: {
+    "2026-12-22": [
+      { start: "10:00", end: "11:30", title: "週次進捗MTG", place: "オンライン", color: "var(--plan)" },
+      { start: "19:00", end: "21:00", title: "友人と食事", place: "河原町", color: "var(--ok)" },
+    ],
+    "2026-12-23": [
+      { start: "12:00", end: "15:00", title: "リリース作業", place: "オフィス", color: "var(--plan)" },
+      { start: "15:30", end: "16:30", title: "定例ミーティング", place: "3F会議室", color: "var(--plan)" },
+      { start: "18:30", end: "19:30", title: "勉強会", place: "オンライン", color: "var(--accent)" },
+      { start: "20:00", end: "21:00", title: "サンプル作業会", place: "3F会議室", color: "var(--plan)", overlap: true },
+      { start: "20:00", end: "21:00", title: "プロジェクト第3回月次報告会", place: "オンライン", color: "var(--danger)", overlap: true },
+    ],
+    "2026-12-24": [
+      { start: "15:00", end: "16:00", title: "社内定例", place: "オンライン", color: "var(--plan)" },
+      { start: "18:00", end: "20:00", title: "納品確認作業", place: "オフィス", color: "var(--plan)" },
+    ],
+    "2026-12-25": [
+      { start: "11:00", end: "12:00", title: "歯医者", place: "四条", color: "var(--ok)" },
+      { start: "19:30", end: "21:30", title: "クリスマスディナー", place: "烏丸", color: "var(--ok)" },
+    ],
+    "2026-12-26": [
+      { start: "19:00", end: "21:00", title: "忘年会", place: "河原町", color: "var(--ok)" },
+    ],
+    "2026-12-27": [
+      { start: "13:00", end: "16:00", title: "年末大掃除・買い出し", place: "自宅", color: "var(--accent)" },
+    ],
+    "2026-12-28": [
+      { start: "10:00", end: "11:00", title: "仕事納めMTG", place: "オンライン", color: "var(--plan)" },
+    ],
+    "2026-12-29": [
+      { start: "09:30", end: "18:00", title: "帰省・移動", place: "新幹線", color: "var(--ok)" },
+    ],
+    "2026-12-30": [
+      { start: "14:00", end: "16:00", title: "高校の同級生とカフェ", place: "地元", color: "var(--ok)" },
+    ],
+  },
   freeSlots: [
-    { id: "s1", label: "12/24(木) 10:00〜14:30", selected: true },
-    { id: "s2", label: "12/25(金) 10:00〜19:00", selected: true },
-    { id: "s3", label: "12/26(土) 13:00〜17:00", selected: false },
+    { id: "s1", label: "12/24(木) 10:00〜14:30", band: "day", selected: true },
+    { id: "s2", label: "12/25(金) 13:00〜18:30", band: "day", selected: true },
+    { id: "s3", label: "12/26(土) 10:00〜17:30", band: "day", selected: false },
+    { id: "s4", label: "12/27(日) 18:00〜21:30", band: "night", selected: false },
+    { id: "s5", label: "12/28(月) 13:00〜21:00", band: "night", selected: false },
   ],
-  quickType: "task",
+  quickType: "event",
   // 3. 受信箱（未対応のみ）
   inbox: [
     {
@@ -798,7 +948,7 @@ function createLiffApp(mountEl, { closable = false, onClose = null, onSendToTalk
     const triageCnt = st.approvals.length + st.pulse.length;
     const navDefs = [
       ["triage", "さばく", triageCnt],
-      ["today", "今日", st.events.length],
+      ["today", "予定", (st.eventsByDay[st.selectedDay] || []).length],
       ["inbox", "受信箱", st.inbox.length],
       ["money", "お金", st.claims.filter((c) => !c.done).length],
       ["home", "おうち", st.appliances.filter((a) => a.on).length],
@@ -982,8 +1132,9 @@ function createLiffApp(mountEl, { closable = false, onClose = null, onSendToTalk
           const add = document.createElement("button");
           add.type = "button"; add.className = "btn primary"; add.textContent = p.editing ? "この内容で追加" : "追加";
           add.onclick = () => {
-            st.events.push({ time: p.start, title: p.title, tag: p.location || "追加済" });
-            st.events.sort((x, y) => x.time.localeCompare(y.time));
+            st.eventsByDay[p.day] = st.eventsByDay[p.day] || [];
+            st.eventsByDay[p.day].push({ start: p.start, end: p.end, title: p.title, place: p.location || "追加済", color: "var(--ok)" });
+            st.eventsByDay[p.day].sort((x, y) => x.start.localeCompare(y.start));
             st.pulse = st.pulse.filter((x) => x.id !== p.id);
             showToast(`「${p.title}（${p.start}）」をカレンダーに追加しました`);
           };
@@ -1001,85 +1152,226 @@ function createLiffApp(mountEl, { closable = false, onClose = null, onSendToTalk
     }
   }
 
-  function renderToday(body) {
-    // 1. LINE ネイティブ機能：空き日程を友達・グループへそのまま送る
-    const shareCard = document.createElement("article");
-    shareCard.className = "card line-feature";
-    shareCard.innerHTML = `
-      <div class="card-head">
-        <span class="sq" style="background:var(--line-green)"></span>
-        <span class="card-kind">空き日程シェア</span>
-        <span class="line-pill">LINE限定</span>
-      </div>
-      <div class="card-title">カレンダーの空き候補を友達に送る</div>
-      <div class="slot-chips"></div>
-      <div class="card-actions"></div>
-    `;
-    const chips = shareCard.querySelector(".slot-chips");
-    for (const s of st.freeSlots) {
-      const c = document.createElement("button");
-      c.type = "button";
-      c.className = `slot-chip ${s.selected ? "selected" : ""}`;
-      c.textContent = s.label;
-      c.onclick = () => { s.selected = !s.selected; render(); };
-      chips.append(c);
-    }
-    const shareBtn = document.createElement("button");
-    shareBtn.type = "button";
-    shareBtn.className = "btn line";
-    shareBtn.textContent = "選んだ空き日程をLINEで送る";
-    shareBtn.onclick = () => {
-      const picked = st.freeSlots.filter((s) => s.selected).map((s) => `・${s.label}`);
-      if (!picked.length) { showToast("候補を1つ以上選んでください"); return; }
-      openSharePicker(
-        "空き日程を送る",
-        `直近だとこのあたり空いてます！\n${picked.join("\n")}\n都合いい日ある？`,
-      );
-    };
-    shareCard.querySelector(".card-actions").append(shareBtn);
-    body.append(shareCard);
+  const WD_JP = ["日", "月", "火", "水", "木", "金", "土"];
+  function fmtDayJp(ds) {
+    const d = new Date(`${ds}T00:00:00`);
+    return `${d.getMonth() + 1}/${d.getDate()}（${WD_JP[d.getDay()]}）`;
+  }
+  function isoDay(d) {
+    const y = d.getFullYear();
+    const m = String(d.getMonth() + 1).padStart(2, "0");
+    const dd = String(d.getDate()).padStart(2, "0");
+    return `${y}-${m}-${dd}`;
+  }
 
-    // 2. 5秒クイック追加
+  function renderToday(body) {
+    // ビュー切替（週 / 月 / 空き送る）
+    const seg = document.createElement("div");
+    seg.className = "cal-seg";
+    for (const [id, lbl] of [["week", "週カレンダー"], ["month", "月カレンダー"], ["free", "空き日程を送る"]]) {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = st.calView === id ? "active" : "";
+      b.textContent = lbl;
+      b.onclick = () => { st.calView = id; render(); };
+      seg.append(b);
+    }
+    body.append(seg);
+
+    if (st.calView === "free") {
+      // LINE 限定：空き日程シェア
+      const shareCard = document.createElement("article");
+      shareCard.className = "card line-feature";
+      shareCard.innerHTML = `
+        <div class="card-head">
+          <span class="sq" style="background:var(--line-green)"></span>
+          <span class="card-kind">カレンダー空き候補から作成</span>
+          <span class="line-pill">LINE限定</span>
+        </div>
+        <div class="card-title">候補を選んでそのまま友達へ送信</div>
+        <div class="card-actions" id="band-row" style="margin-top:0;"></div>
+        <div class="slot-chips"></div>
+        <div class="card-actions" id="send-row"></div>
+      `;
+      const bandRow = shareCard.querySelector("#band-row");
+      for (const [bId, bLbl] of [["all", "すべて"], ["day", "昼のみ"], ["night", "夜のみ"]]) {
+        const bb = document.createElement("button");
+        bb.type = "button";
+        bb.className = `btn ${st.freeFilter === bId ? "primary" : "ghost"}`;
+        bb.textContent = bLbl;
+        bb.onclick = () => { st.freeFilter = bId; render(); };
+        bandRow.append(bb);
+      }
+      const chips = shareCard.querySelector(".slot-chips");
+      const visibleSlots = st.freeSlots.filter((s) => st.freeFilter === "all" || s.band === st.freeFilter);
+      for (const s of visibleSlots) {
+        const c = document.createElement("button");
+        c.type = "button";
+        c.className = `slot-chip ${s.selected ? "selected" : ""}`;
+        c.textContent = s.label;
+        c.onclick = () => { s.selected = !s.selected; render(); };
+        chips.append(c);
+      }
+      const shareBtn = document.createElement("button");
+      shareBtn.type = "button";
+      shareBtn.className = "btn line";
+      shareBtn.textContent = "選んだ空き日程をLINEで送る";
+      shareBtn.onclick = () => {
+        const picked = st.freeSlots.filter((s) => s.selected).map((s) => `・${s.label}`);
+        if (!picked.length) { showToast("候補を1つ以上選んでください"); return; }
+        openSharePicker(
+          "空き日程を送る",
+          `直近だとこのあたり空いてます！\n${picked.join("\n")}\n都合いい日ある？`,
+        );
+      };
+      shareCard.querySelector("#send-row").append(shareBtn);
+      body.append(shareCard);
+      return;
+    }
+
+    if (st.calView === "week") {
+      // 週ストリップ（7日間・前後週切替）
+      const base = new Date("2026-12-21T00:00:00"); // 月曜始まり
+      base.setDate(base.getDate() + st.weekOffset * 7);
+      const end = new Date(base); end.setDate(base.getDate() + 6);
+
+      const nav = document.createElement("div");
+      nav.className = "cal-nav";
+      nav.innerHTML = `
+        <span class="cal-nav-title">${base.getMonth() + 1}/${base.getDate()} 〜 ${end.getMonth() + 1}/${end.getDate()}</span>
+        <div class="cal-nav-btns">
+          <button type="button" class="btn" id="w-prev">‹</button>
+          <button type="button" class="btn" id="w-today">今日</button>
+          <button type="button" class="btn" id="w-next">›</button>
+        </div>
+      `;
+      nav.querySelector("#w-prev").onclick = () => { st.weekOffset -= 1; render(); };
+      nav.querySelector("#w-next").onclick = () => { st.weekOffset += 1; render(); };
+      nav.querySelector("#w-today").onclick = () => { st.weekOffset = 0; st.selectedDay = "2026-12-23"; render(); };
+      body.append(nav);
+
+      const strip = document.createElement("div");
+      strip.className = "week-strip";
+      for (let i = 0; i < 7; i++) {
+        const d = new Date(base); d.setDate(base.getDate() + i);
+        const ds = isoDay(d);
+        const evs = st.eventsByDay[ds] || [];
+        const pill = document.createElement("button");
+        pill.type = "button";
+        pill.className = `day-pill ${ds === st.selectedDay ? "selected" : ""} ${ds === "2026-12-23" ? "is-today" : ""}`;
+        const dots = evs.slice(0, 4).map((e) => `<span class="day-dot" style="background:${e.color}"></span>`).join("");
+        pill.innerHTML = `<span class="day-wd">${WD_JP[d.getDay()]}</span><span class="day-num">${d.getDate()}</span><span class="day-dots">${dots}</span>`;
+        pill.onclick = () => { st.selectedDay = ds; render(); };
+        strip.append(pill);
+      }
+      body.append(strip);
+    } else {
+      // 月カレンダー（2026年12月）
+      const nav = document.createElement("div");
+      nav.className = "cal-nav";
+      nav.innerHTML = `
+        <span class="cal-nav-title">2026年 12月</span>
+        <button type="button" class="btn" id="m-today">今日へ</button>
+      `;
+      nav.querySelector("#m-today").onclick = () => { st.selectedDay = "2026-12-23"; render(); };
+      body.append(nav);
+
+      const grid = document.createElement("div");
+      grid.className = "month-grid";
+      for (const wd of ["月", "火", "水", "木", "金", "土", "日"]) {
+        const w = document.createElement("div");
+        w.className = "month-wd"; w.textContent = wd;
+        grid.append(w);
+      }
+      // 2026-12-01 is Tuesday -> 1 leading day (11/30)
+      const first = new Date("2026-11-30T00:00:00");
+      for (let i = 0; i < 35; i++) {
+        const d = new Date(first); d.setDate(first.getDate() + i);
+        const ds = isoDay(d);
+        const inMonth = d.getMonth() === 11;
+        const evs = st.eventsByDay[ds] || [];
+        const cell = document.createElement("button");
+        cell.type = "button";
+        cell.className = `month-cell ${inMonth ? "" : "muted"} ${ds === st.selectedDay ? "selected" : ""} ${ds === "2026-12-23" ? "is-today" : ""}`;
+        const dots = evs.slice(0, 3).map((e) => `<span class="day-dot" style="background:${e.color}"></span>`).join("");
+        cell.innerHTML = `
+          <span class="day-num" style="font-size:11.5px;">${d.getDate()}</span>
+          <span class="day-dots">${dots}</span>
+          <span class="month-cnt">${evs.length ? `${evs.length}件` : ""}</span>
+        `;
+        cell.onclick = () => { st.selectedDay = ds; render(); };
+        grid.append(cell);
+      }
+      body.append(grid);
+    }
+
+    // 選択日の予定一覧（時間・場所・重複表示）
+    const dayEvs = st.eventsByDay[st.selectedDay] || [];
+    const tl = document.createElement("article");
+    tl.className = "card";
+    tl.innerHTML = `
+      <div class="card-head">
+        <span class="sq" style="background:var(--plan)"></span>
+        <span class="card-kind">${fmtDayJp(st.selectedDay)} の予定（${dayEvs.length}件）</span>
+        <button type="button" class="btn ghost" id="jump-free" style="margin-left:auto;padding:2px 6px;font-size:11px;color:#4ade80;">空きを送る</button>
+      </div>
+    `;
+    tl.querySelector("#jump-free").onclick = () => { st.calView = "free"; render(); };
+
+    if (!dayEvs.length) {
+      const em = document.createElement("p");
+      em.className = "card-body";
+      em.textContent = "この日は終日空いています";
+      tl.append(em);
+    } else {
+      for (const ev of dayEvs) {
+        const row = document.createElement("div");
+        row.className = "ev-row";
+        row.innerHTML = `
+          <div class="ev-bar" style="background:${ev.color}"></div>
+          <div class="ev-time">${ev.start}<span>${ev.end || ""}</span></div>
+          <div class="ev-main">
+            <div class="ev-title">${ev.title}${ev.overlap ? '<span class="ev-badge">重複</span>' : ""}</div>
+            ${ev.place ? `<div class="ev-meta">${ev.place}</div>` : ""}
+          </div>
+        `;
+        tl.append(row);
+      }
+    }
+    body.append(tl);
+
+    // 5秒クイック追加（選択した日付に即追加）
     const qa = document.createElement("article");
     qa.className = "card";
     qa.innerHTML = `
-      <div class="card-head"><span class="sq" style="background:var(--accent)"></span><span class="card-kind">5秒クイック追加</span></div>
+      <div class="card-head"><span class="sq" style="background:var(--accent)"></span><span class="card-kind">${fmtDayJp(st.selectedDay)} にクイック追加</span></div>
       <div class="field-row">
-        <select id="q-type" style="width:105px;flex:none;">
-          <option value="task" ${st.quickType === "task" ? "selected" : ""}>やること</option>
+        <select id="q-type" style="width:100px;flex:none;">
           <option value="event" ${st.quickType === "event" ? "selected" : ""}>予定</option>
+          <option value="task" ${st.quickType === "task" ? "selected" : ""}>やること</option>
           <option value="remind" ${st.quickType === "remind" ? "selected" : ""}>リマインダー</option>
         </select>
-        <input id="q-text" placeholder="例: 18時に牛乳を買う / 明日14時 歯医者">
+        <input id="q-time" value="14:00" style="width:74px;flex:none;" placeholder="時刻">
+        <input id="q-text" placeholder="例: 打ち合わせ / 歯医者">
       </div>
       <div class="card-actions"><button type="button" class="btn primary" id="q-add">追加する</button></div>
     `;
     qa.querySelector("#q-type").onchange = (e) => { st.quickType = e.target.value; };
     qa.querySelector("#q-add").onclick = () => {
       const val = qa.querySelector("#q-text").value.trim();
+      const tm = qa.querySelector("#q-time").value.trim() || "14:00";
       if (!val) return;
       if (st.quickType === "event") {
-        st.events.push({ time: "14:00", title: val, tag: "追加" });
-        st.events.sort((x, y) => x.time.localeCompare(y.time));
-        showToast(`予定「${val}」を追加しました`);
+        st.eventsByDay[st.selectedDay] = st.eventsByDay[st.selectedDay] || [];
+        st.eventsByDay[st.selectedDay].push({ start: tm, end: "", title: val, place: "追加", color: "var(--ok)" });
+        st.eventsByDay[st.selectedDay].sort((x, y) => x.start.localeCompare(y.start));
+        showToast(`${fmtDayJp(st.selectedDay)} ${tm} に「${val}」を追加しました`);
       } else {
         showToast(`${st.quickType === "remind" ? "リマインダー" : "やること"}「${val}」を登録しました`);
       }
       render();
     };
     body.append(qa);
-
-    // 3. 今日の予定
-    const tl = document.createElement("article");
-    tl.className = "card";
-    tl.innerHTML = `<div class="card-head"><span class="sq" style="background:var(--plan)"></span><span class="card-kind">今日の予定（12/23）</span></div>`;
-    for (const ev of st.events) {
-      const row = document.createElement("div");
-      row.className = "tl-item";
-      row.innerHTML = `<span class="tl-time">${ev.time}</span><span class="tl-title">${ev.title}</span><span class="tl-tag">${ev.tag}</span>`;
-      tl.append(row);
-    }
-    body.append(tl);
   }
 
   function renderInbox(body) {
@@ -1262,6 +1554,7 @@ const sheetApp = createLiffApp(document.getElementById("liff-sheet-mount"), {
   },
 });
 const directApp = createLiffApp(document.getElementById("liff-direct-mount"));
+directApp.setTab("today");
 
 document.querySelectorAll("[data-open-liff]").forEach((btn) => {
   btn.addEventListener("click", () => {
