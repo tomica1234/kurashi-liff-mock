@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>暮らしデスク × LINE LIFF モック</title>
+<title>暮らしデスク × LINE LIFF 専用モック v2</title>
 <style>
   :root {
     --bg: #0f0f10;
@@ -22,6 +22,7 @@
     --danger: #e5484d;
     --ok: #4cc38a;
     --plan: #6ea8fe;
+    --line-green: #06c755;
     --r-card: 12px;
     --r-row: 8px;
     --font: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", sans-serif;
@@ -38,151 +39,149 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    padding: 24px 16px 40px;
-    gap: 18px;
+    padding: 20px 14px 40px;
+    gap: 16px;
   }
 
   .stage-head {
-    width: min(920px, 100%);
+    width: min(940px, 100%);
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 12px;
+    gap: 10px;
   }
-  .stage-head h1 { margin: 0; font-size: 16px; font-weight: 600; color: var(--ink); }
-  .stage-sub { margin: 4px 0 0; font-size: 12.5px; color: var(--ink-2); }
-  .stage-controls { display: flex; gap: 8px; flex-wrap: wrap; }
+  .stage-head h1 { margin: 0; font-size: 16px; font-weight: 600; }
+  .stage-sub { margin: 4px 0 0; font-size: 12.5px; color: var(--ink-2); line-height: 1.5; }
 
   .stage {
-    width: min(920px, 100%);
+    width: min(940px, 100%);
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
-    gap: 24px;
+    gap: 22px;
     align-items: start;
     justify-items: center;
   }
 
-  .phone-col { display: flex; flex-direction: column; align-items: center; gap: 10px; width: 100%; max-width: 390px; }
+  .phone-col { display: flex; flex-direction: column; align-items: center; gap: 8px; width: 100%; max-width: 396px; }
   .col-label {
     width: 100%;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    font-size: 12.5px;
+    font-size: 12px;
     color: var(--ink-2);
     padding: 0 4px;
   }
   .col-label strong { color: var(--ink); font-weight: 600; }
 
-  /* ── iPhone Frame ── */
+  /* ── Phone Shell ── */
   .phone {
     position: relative;
     width: 100%;
-    height: 760px;
-    border-radius: 36px;
+    height: 780px;
+    border-radius: 34px;
     border: 1px solid #2b2b30;
-    background: #849ebf;
+    background: #7b96b8;
     overflow: hidden;
     display: flex;
     flex-direction: column;
   }
+  .phone.is-liff-direct { background: var(--bg); }
 
-  /* ── LINE Talk Mock ── */
+  /* ── LINE Talk Side ── */
   .line-bar {
-    height: 52px;
+    height: 50px;
     background: #1f242c;
     color: #fff;
     padding: 0 16px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    font-size: 15px;
+    font-size: 14.5px;
     font-weight: 600;
     flex: none;
   }
-  .line-bar-sub { font-size: 11px; color: #9aa4b2; font-weight: 400; }
+  .line-bar-sub { font-size: 11px; color: #9aa4b2; font-weight: 400; margin-left: 6px; }
   .line-chat {
     flex: 1;
-    padding: 14px 12px;
+    padding: 12px;
     background: #7b96b8;
     overflow-y: auto;
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: 10px;
   }
   .line-date {
     align-self: center;
     font-size: 11px;
     color: #fff;
     background: rgb(0 0 0 / .22);
-    padding: 3px 10px;
+    padding: 2px 10px;
     border-radius: 999px;
   }
-  .msg-row { display: flex; align-items: flex-start; gap: 8px; }
+  .msg-row { display: flex; align-items: flex-start; gap: 7px; }
+  .msg-row.me { justify-content: flex-end; }
   .bot-ava {
-    width: 32px; height: 32px; border-radius: 50%; flex: none;
+    width: 30px; height: 30px; border-radius: 50%; flex: none;
     background: #141415; border: 1px solid #3e3e44;
-    color: var(--accent); font-size: 12px; font-weight: 700;
+    color: var(--accent); font-size: 11.5px; font-weight: 700;
     display: grid; place-items: center;
   }
-  .bubble-wrap { display: flex; flex-direction: column; gap: 4px; max-width: 82%; }
-  .bot-name { font-size: 11px; color: #eef3f9; }
+  .bubble-wrap { display: flex; flex-direction: column; gap: 3px; max-width: 84%; }
+  .bot-name { font-size: 10.5px; color: #eef3f9; }
   .bubble {
     background: #ffffff;
     color: #18181b;
     border-radius: 14px;
-    padding: 10px 12px;
-    font-size: 13px;
+    padding: 9px 11px;
+    font-size: 12.5px;
     line-height: 1.5;
+    white-space: pre-line;
   }
-  .bubble-card {
+  .msg-row.me .bubble {
+    background: #8de055;
+    color: #111827;
+  }
+  .mini-card {
     background: #ffffff;
     color: #18181b;
     border-radius: 14px;
     overflow: hidden;
-    width: 268px;
+    width: 264px;
   }
-  .bubble-card-head {
+  .mini-card-head {
     background: #19191b;
     color: #ededee;
-    padding: 9px 12px;
-    font-size: 12px;
+    padding: 8px 11px;
+    font-size: 11.5px;
     font-weight: 600;
     display: flex;
     justify-content: space-between;
   }
-  .bubble-card-body { padding: 10px 12px; font-size: 13px; line-height: 1.5; color: #27272a; }
-  .bubble-card-title { font-weight: 700; margin-bottom: 4px; color: #111827; }
-  .bubble-card-foot { padding: 0 12px 12px; display: flex; flex-direction: column; gap: 6px; }
-  .line-cta {
-    width: 100%;
+  .mini-card-head.urgent { background: #b91c1c; }
+  .mini-card-body { padding: 9px 11px; font-size: 12.5px; line-height: 1.45; color: #27272a; }
+  .mini-card-title { font-weight: 700; color: #111827; margin-bottom: 3px; }
+  .mini-card-foot { padding: 0 11px 10px; display: flex; gap: 6px; }
+  .line-btn {
+    flex: 1;
     border: 0;
     border-radius: 8px;
-    padding: 9px 12px;
-    background: #06c755;
-    color: #fff;
-    font-weight: 600;
-    font-size: 13px;
-    cursor: pointer;
-  }
-  .line-cta:hover { background: #05b34c; }
-  .line-cta-sub {
-    width: 100%;
-    border: 1px solid #d4d4d8;
-    border-radius: 8px;
-    padding: 8px 12px;
-    background: #fff;
-    color: #18181b;
-    font-weight: 500;
+    padding: 8px 10px;
     font-size: 12.5px;
+    font-weight: 600;
     cursor: pointer;
   }
+  .line-btn.green { background: var(--line-green); color: #fff; }
+  .line-btn.green:hover { background: #05b34c; }
+  .line-btn.dark { background: #19191b; color: #ededee; }
+  .line-btn.soft { background: #f4f4f5; color: #18181b; border: 1px solid #d4d4d8; }
+  .line-btn:disabled { opacity: .45; cursor: default; }
 
   .qr-row {
     display: flex;
     gap: 6px;
-    padding: 8px 10px;
+    padding: 7px 10px;
     background: #7b96b8;
     overflow-x: auto;
     flex: none;
@@ -193,85 +192,83 @@
     background: #fff;
     color: #0f172a;
     border-radius: 999px;
-    padding: 6px 12px;
-    font-size: 12px;
+    padding: 5px 11px;
+    font-size: 11.5px;
     font-weight: 500;
     cursor: pointer;
   }
 
   .rich-menu {
-    background: #141415;
-    border-top: 1px solid var(--line-2);
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(4, 1fr);
     gap: 1px;
-    background-color: var(--line-2);
+    background: var(--line-2);
+    border-top: 1px solid var(--line-2);
     flex: none;
   }
   .rich-btn {
     border: 0;
     background: #161618;
     color: var(--ink);
-    padding: 13px 6px;
-    font-size: 12px;
-    font-weight: 500;
+    padding: 11px 4px;
+    font-size: 11.5px;
+    font-weight: 600;
     cursor: pointer;
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 4px;
+    gap: 3px;
   }
   .rich-btn:hover { background: #202024; }
-  .rich-btn span { font-size: 10.5px; color: var(--ink-3); }
+  .rich-btn span { font-size: 10px; color: var(--ink-3); font-weight: 400; }
 
-  /* ── LIFF Sheet Overlay (Interactive Phone #1) & Dedicated LIFF Phone #2 ── */
+  /* ── LIFF Sheet Overlay ── */
   .liff-backdrop {
     position: absolute;
     inset: 0;
-    background: rgb(0 0 0 / .55);
+    background: rgb(0 0 0 / .58);
     display: flex;
     flex-direction: column;
     justify-content: flex-end;
     opacity: 0;
     pointer-events: none;
-    transition: opacity .2s ease;
+    transition: opacity .18s ease;
     z-index: 20;
   }
   .liff-backdrop.is-open { opacity: 1; pointer-events: auto; }
   .liff-sheet {
-    height: 92%;
+    height: 93%;
     background: var(--bg);
     border-radius: 18px 18px 0 0;
     border-top: 1px solid var(--line-2);
     display: flex;
     flex-direction: column;
     overflow: hidden;
-    transform: translateY(24px);
-    transition: transform .22s ease;
+    transform: translateY(20px);
+    transition: transform .2s ease;
   }
   .liff-backdrop.is-open .liff-sheet { transform: translateY(0); }
+  .liff-direct-wrap { flex: 1; display: flex; flex-direction: column; min-height: 0; position: relative; }
 
-  .phone.is-liff-direct { background: var(--bg); }
-  .liff-direct-wrap { flex: 1; display: flex; flex-direction: column; min-height: 0; }
-
+  /* ── LIFF Chrome ── */
   .liff-top {
-    height: 48px;
+    height: 46px;
     background: var(--paper);
     border-bottom: 1px solid var(--line-1);
-    padding: 0 14px;
+    padding: 0 12px;
     display: flex;
     align-items: center;
     justify-content: space-between;
     flex: none;
   }
-  .liff-brand { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; }
+  .liff-brand { display: flex; align-items: center; gap: 7px; font-size: 13.5px; font-weight: 600; }
   .brand-dot { width: 8px; height: 8px; border-radius: 2px; background: var(--accent); }
-  .liff-auth-pill {
-    font-size: 11px;
+  .liff-auth {
+    font-size: 10.5px;
     color: var(--ok);
     background: rgb(76 195 138 / .12);
     border: 1px solid rgb(76 195 138 / .3);
-    padding: 2px 7px;
+    padding: 1px 7px;
     border-radius: 999px;
   }
   .liff-close {
@@ -279,184 +276,263 @@
     font-size: 18px; line-height: 1; cursor: pointer; padding: 4px 6px;
   }
 
-  .liff-tabs {
-    display: flex;
-    gap: 6px;
-    padding: 10px 12px;
-    background: var(--bg);
-    border-bottom: 1px solid var(--line-1);
-    overflow-x: auto;
-    flex: none;
-  }
-  .tab-btn {
-    flex: none;
-    border: 1px solid var(--line-2);
-    background: var(--paper);
-    color: var(--ink-2);
-    border-radius: var(--r-row);
-    padding: 6px 11px;
-    font-size: 12.5px;
-    cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-  }
-  .tab-btn.active {
-    background: var(--raised-hover);
-    border-color: var(--line-3);
-    color: var(--ink);
-    font-weight: 600;
-  }
-  .tab-badge {
-    font-size: 11px;
-    padding: 1px 6px;
-    border-radius: 999px;
-    background: rgb(224 164 88 / .18);
-    color: var(--accent);
-    font-weight: 600;
-  }
-
   .liff-body {
     flex: 1;
     overflow-y: auto;
-    padding: 12px;
+    padding: 11px 12px 16px;
     display: flex;
     flex-direction: column;
     gap: 10px;
   }
 
-  /* ── Kurashi Desk Pulse Cards ── */
+  /* ── Bottom Tab Bar (Thumb-friendly 5 tabs) ── */
+  .liff-nav {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    background: var(--paper);
+    border-top: 1px solid var(--line-1);
+    padding: 6px 4px 10px;
+    flex: none;
+  }
+  .nav-tab {
+    border: 0;
+    background: transparent;
+    color: var(--ink-3);
+    font-family: var(--font);
+    font-size: 11px;
+    padding: 5px 2px;
+    border-radius: 8px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    position: relative;
+  }
+  .nav-tab.active { color: var(--accent); font-weight: 600; background: rgb(224 164 88 / .08); }
+  .nav-dot {
+    font-size: 10px;
+    line-height: 1;
+    padding: 2px 5px;
+    border-radius: 999px;
+    background: var(--raised);
+    color: var(--ink-2);
+  }
+  .nav-tab.active .nav-dot { background: rgb(224 164 88 / .22); color: var(--accent); }
+
+  /* ── Cards & Controls ── */
+  .sec-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 2px;
+  }
+  .sec-lbl { font-size: 11.5px; color: var(--ink-3); font-weight: 600; }
+
   .card {
     background: var(--paper);
     border: 1px solid var(--line-2);
     border-radius: var(--r-card);
-    padding: 12px 13px;
+    padding: 11px 12px;
     display: flex;
     flex-direction: column;
     gap: 6px;
   }
-  .card.unseen { border-color: rgb(224 164 88 / .4); }
+  .card.highlight { border-color: rgb(224 164 88 / .45); }
+  .card.line-feature { border-color: rgb(6 199 85 / .38); background: #131815; }
   .card-head {
     display: flex;
     align-items: center;
-    gap: 7px;
-    font-size: 11.5px;
+    gap: 6px;
+    font-size: 11px;
     color: var(--ink-3);
   }
   .sq { width: 7px; height: 7px; border-radius: 2px; flex: none; }
   .card-kind { color: var(--ink-2); font-weight: 600; }
-  .card-title { font-size: 14px; font-weight: 600; color: var(--ink); line-height: 1.4; }
-  .card-body { font-size: 13px; color: var(--ink-2); line-height: 1.5; white-space: pre-line; margin: 0; }
-  .card-detail {
-    margin-top: 2px;
-    padding: 8px 10px;
-    background: var(--bg);
-    border: 1px solid var(--line-1);
-    border-radius: var(--r-row);
-    font-size: 12px;
-    color: var(--ink-2);
-    line-height: 1.5;
-    white-space: pre-line;
+  .line-pill {
+    margin-left: auto;
+    font-size: 10px;
+    color: #4ade80;
+    background: rgb(6 199 85 / .14);
+    border: 1px solid rgb(6 199 85 / .35);
+    padding: 1px 6px;
+    border-radius: 999px;
   }
-  .card-actions {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 6px;
-    margin-top: 4px;
-  }
+  .card-title { font-size: 13.5px; font-weight: 600; color: var(--ink); line-height: 1.4; }
+  .card-body { font-size: 12.5px; color: var(--ink-2); line-height: 1.48; white-space: pre-line; margin: 0; }
+  .card-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 3px; }
 
   .btn {
     border: 1px solid var(--line-2);
     background: var(--raised);
     color: var(--ink);
     border-radius: var(--r-row);
-    padding: 6px 11px;
-    font-size: 12.5px;
+    padding: 6px 10px;
+    font-size: 12px;
     line-height: 1.3;
     cursor: pointer;
     font-family: var(--font);
   }
   .btn:hover { background: var(--raised-hover); border-color: var(--line-3); }
-  .btn.primary {
-    background: var(--accent);
-    border-color: var(--accent);
-    color: var(--accent-on);
-    font-weight: 600;
-  }
-  .btn.primary:hover { background: #e8b06a; }
-  .btn.ghost {
-    background: transparent;
-    border-color: transparent;
-    color: var(--ink-3);
-    padding: 6px 8px;
-  }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-on); font-weight: 600; }
+  .btn.line { background: var(--line-green); border-color: var(--line-green); color: #052e16; font-weight: 600; }
+  .btn.line:hover { background: #16d964; }
+  .btn.ghost { background: transparent; border-color: transparent; color: var(--ink-3); padding: 6px 7px; }
   .btn.ghost:hover { color: var(--ink); background: rgb(255 255 255 / .05); }
   .btn.danger { color: var(--danger); }
 
-  /* ── Night Shift Mini Grid ── */
-  .ns-summary {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 8px;
-  }
-  .ns-kpi {
-    background: var(--paper);
+  /* ── Inline Editors & Forms ── */
+  .inline-edit {
+    background: var(--bg);
     border: 1px solid var(--line-2);
     border-radius: var(--r-row);
-    padding: 8px 10px;
+    padding: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
   }
-  .ns-kpi-lbl { font-size: 11px; color: var(--ink-3); }
-  .ns-kpi-val { font-size: 16px; font-weight: 600; margin-top: 2px; }
-  .ns-grid {
-    display: grid;
-    grid-template-columns: repeat(7, 1fr);
-    gap: 4px;
-  }
-  .ns-wd { text-align: center; font-size: 11px; color: var(--ink-3); padding: 4px 0; }
-  .ns-cell {
+  .field-row { display: flex; gap: 6px; }
+  input, textarea, select {
+    width: 100%;
     background: var(--paper);
-    border: 1px solid var(--line-1);
+    border: 1px solid var(--line-2);
+    border-radius: 7px;
+    color: var(--ink);
+    font-family: var(--font);
+    font-size: 12.5px;
+    padding: 7px 9px;
+  }
+  textarea { resize: vertical; min-height: 58px; line-height: 1.45; }
+
+  /* ── Timeline / KPI / Home Grid ── */
+  .tl-item {
+    display: flex;
+    gap: 10px;
+    align-items: baseline;
+    padding: 7px 0;
+    border-bottom: 1px solid var(--line-1);
+    font-size: 12.5px;
+  }
+  .tl-item:last-child { border-bottom: 0; }
+  .tl-time { width: 46px; flex: none; color: var(--ink-3); font-size: 12px; }
+  .tl-title { flex: 1; color: var(--ink); }
+  .tl-tag { font-size: 10.5px; color: var(--accent); }
+
+  .slot-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .slot-chip {
+    border: 1px solid var(--line-2);
+    background: var(--bg);
+    color: var(--ink-2);
     border-radius: 8px;
-    padding: 6px 2px;
-    text-align: center;
+    padding: 5px 9px;
+    font-size: 12px;
+    cursor: pointer;
+  }
+  .slot-chip.selected {
+    border-color: rgb(6 199 85 / .6);
+    background: rgb(6 199 85 / .14);
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .kpi-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .kpi {
+    background: var(--paper);
+    border: 1px solid var(--line-2);
+    border-radius: var(--r-card);
+    padding: 10px 11px;
+  }
+  .kpi-lbl { font-size: 11px; color: var(--ink-3); }
+  .kpi-val { font-size: 16px; font-weight: 600; margin-top: 2px; }
+
+  .home-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .appliance {
+    background: var(--paper);
+    border: 1px solid var(--line-2);
+    border-radius: var(--r-card);
+    padding: 11px;
+    text-align: left;
     cursor: pointer;
     display: flex;
     flex-direction: column;
-    align-items: center;
-    gap: 3px;
+    gap: 4px;
+    color: var(--ink);
+    font-family: var(--font);
   }
-  .ns-cell:hover { border-color: var(--line-3); }
-  .ns-day { font-size: 11.5px; color: var(--ink-2); }
-  .ns-mark { font-size: 12px; font-weight: 700; }
-  .ns-mark.ok { color: var(--ok); }
-  .ns-mark.ng { color: var(--danger); }
-  .ns-mark.paid { color: var(--accent); }
+  .appliance.is-on { border-color: rgb(224 164 88 / .55); background: rgb(224 164 88 / .07); }
+  .appliance-name { font-size: 13px; font-weight: 600; }
+  .appliance-state { font-size: 11.5px; color: var(--ink-2); }
+  .appliance.is-on .appliance-state { color: var(--accent); font-weight: 600; }
 
-  /* ── Toast ── */
+  /* ── ShareTargetPicker Modal (LINE Native Simulation) ── */
+  .picker-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgb(0 0 0 / .72);
+    display: flex;
+    align-items: flex-end;
+    z-index: 40;
+  }
+  .picker-sheet {
+    width: 100%;
+    background: #1b1e24;
+    border-top: 1px solid var(--line-3);
+    border-radius: 16px 16px 0 0;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .picker-head { display: flex; justify-content: space-between; align-items: center; font-size: 13.5px; font-weight: 600; }
+  .picker-preview {
+    background: #111317;
+    border: 1px solid var(--line-2);
+    border-radius: 10px;
+    padding: 9px 11px;
+    font-size: 12px;
+    color: var(--ink-2);
+    white-space: pre-line;
+    line-height: 1.5;
+  }
+  .picker-targets { display: flex; flex-direction: column; gap: 6px; }
+  .picker-target {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 9px 11px;
+    background: #232730;
+    border: 1px solid #323846;
+    border-radius: 10px;
+    color: #fff;
+    font-size: 12.5px;
+    cursor: pointer;
+    font-family: var(--font);
+  }
+  .picker-target:hover { border-color: var(--line-green); }
+
   .toast {
     position: absolute;
-    left: 12px;
-    right: 12px;
-    bottom: 12px;
+    left: 10px;
+    right: 10px;
+    bottom: 66px;
     background: var(--bg-elev);
     border: 1px solid var(--line-3);
     border-radius: 12px;
-    padding: 10px 12px;
+    padding: 9px 11px;
     display: flex;
     align-items: center;
     gap: 8px;
     flex-wrap: wrap;
-    font-size: 12.5px;
-    z-index: 30;
+    font-size: 12px;
+    z-index: 35;
   }
-  .toast-msg { flex: 1; min-width: 150px; line-height: 1.4; }
-
+  .toast-msg { flex: 1; min-width: 140px; line-height: 1.4; }
   .empty {
     text-align: center;
     color: var(--ink-3);
-    font-size: 13px;
-    padding: 36px 12px;
+    font-size: 12.5px;
+    padding: 28px 12px;
     background: var(--paper);
     border: 1px solid var(--line-1);
     border-radius: var(--r-card);
@@ -466,55 +542,64 @@
 <body>
   <header class="stage-head">
     <div>
-      <h1>暮らしデスク × LINE LIFF 画面モック</h1>
-      <p class="stage-sub">左の LINE トークから「開く」を押すと LIFF シートが立ち上がります。右は LIFF を開いた状態の操作プレビューです（ボタン操作可能）。</p>
+      <h1>暮らしデスク × LINE LIFF 専用モック（v2）</h1>
+      <p class="stage-sub">1タップで終わる緊急通知はトークで完結。編集・複数処理・LINE友達送信（空き日程・割り勘・帰宅連絡）は LIFF で完結します。</p>
     </div>
-    <div class="stage-controls">
-      <button type="button" class="btn" id="reset-btn">初期状態に戻す</button>
-    </div>
+    <button type="button" class="btn" id="reset-all">初期状態に戻す</button>
   </header>
 
   <main class="stage">
-    <!-- 左: LINE トーク画面 + LIFF シート体験 -->
+    <!-- 左：LINE トーク画面（1タップ完結 + LIFF 起動 + sendMessages 連携確認） -->
     <section class="phone-col">
-      <div class="col-label"><strong>1. LINE トーク側</strong><span>通知は短く・操作は LIFF へ</span></div>
+      <div class="col-label"><strong>1. LINE トーク側</strong><span>1タップはここ／編集や一覧は LIFF へ</span></div>
       <div class="phone" id="line-phone">
         <div class="line-bar">
-          <div>暮らしデスク <span class="line-bar-sub">LINE公式</span></div>
-          <span style="font-size:12px;color:#9aa4b2;">トーク</span>
+          <div>暮らしデスク<span class="line-bar-sub">LINE公式</span></div>
+          <span style="font-size:11.5px;color:#9aa4b2;">トーク</span>
         </div>
 
-        <div class="line-chat">
+        <div class="line-chat" id="line-chat">
           <div class="line-date">今日</div>
 
+          <!-- 1タップで完結する緊急通知の例 -->
           <div class="msg-row">
             <div class="bot-ava">暮</div>
             <div class="bubble-wrap">
               <div class="bot-name">暮らしデスク</div>
-              <div class="bubble">
-                未対応の Pulse が 4 件あります。<br>
-                ・12/23 20:00 の予定が重複<br>
-                ・予定候補: 定例ミーティング<br>
-                ・期限まもなく: 切符の受取
+              <div class="mini-card">
+                <div class="mini-card-head urgent">
+                  <span>期限まもなく（1タップ完結）</span>
+                  <span>12/24 12:00</span>
+                </div>
+                <div class="mini-card-body">
+                  <div class="mini-card-title">切符の受取を完了する</div>
+                  オンライン予約分（支払済・受取未）
+                </div>
+                <div class="mini-card-foot">
+                  <button type="button" class="line-btn green" id="talk-quick-done">完了</button>
+                  <button type="button" class="line-btn soft" id="talk-quick-snooze">4時間後</button>
+                </div>
               </div>
             </div>
           </div>
 
+          <!-- 複数・編集系は LIFF で開く例 -->
           <div class="msg-row">
             <div class="bot-ava">暮</div>
             <div class="bubble-wrap">
-              <div class="bubble-card">
-                <div class="bubble-card-head">
-                  <span>予定の重複</span>
-                  <span style="color:#a8a8b0;font-weight:400;">12/23 20:00</span>
+              <div class="bot-name">暮らしデスク</div>
+              <div class="mini-card">
+                <div class="mini-card-head">
+                  <span>さばく項目があります</span>
+                  <span>3件</span>
                 </div>
-                <div class="bubble-card-body">
-                  <div class="bubble-card-title">2件の予定が重なっています</div>
-                  A: サンプル作業会<br>
-                  B: プロジェクト第3回月次報告会
+                <div class="mini-card-body">
+                  ・承認待ち: 返信下書き 1件<br>
+                  ・12/23 20:00 の予定が重複<br>
+                  ・予定候補: 定例ミーティング
                 </div>
-                <div class="bubble-card-foot">
-                  <button type="button" class="line-cta" data-open-liff="pulse">暮らしデスクで開く</button>
+                <div class="mini-card-foot">
+                  <button type="button" class="line-btn green" data-open-liff="triage">LIFFで開いてさばく</button>
                 </div>
               </div>
             </div>
@@ -522,109 +607,160 @@
         </div>
 
         <div class="qr-row">
-          <button type="button" class="qr-chip" data-open-liff="pulse">Pulseを開く</button>
-          <button type="button" class="qr-chip" data-open-liff="approvals">承認待ち (2)</button>
-          <button type="button" class="qr-chip" data-open-liff="night">宿直シフト</button>
+          <button type="button" class="qr-chip" data-open-liff="triage">さばく</button>
+          <button type="button" class="qr-chip" data-open-liff="today">空き日程を送る</button>
+          <button type="button" class="qr-chip" data-open-liff="money">割り勘メモ</button>
+          <button type="button" class="qr-chip" data-open-liff="home">もうすぐ帰宅</button>
         </div>
 
         <div class="rich-menu">
-          <button type="button" class="rich-btn" data-open-liff="pulse">Pulse<span>未対応 4件</span></button>
-          <button type="button" class="rich-btn" data-open-liff="approvals">承認待ち<span>2件</span></button>
-          <button type="button" class="rich-btn" data-open-liff="night">宿直シフト<span>1月 希望</span></button>
+          <button type="button" class="rich-btn" data-open-liff="triage">さばく<span>承認・Pulse</span></button>
+          <button type="button" class="rich-btn" data-open-liff="today">今日<span>予定・追加</span></button>
+          <button type="button" class="rich-btn" data-open-liff="money">お金<span>割り勘送信</span></button>
+          <button type="button" class="rich-btn" data-open-liff="home">おうち<span>帰宅マクロ</span></button>
         </div>
 
-        <!-- スライドアップする LIFF シート -->
         <div class="liff-backdrop" id="liff-backdrop">
           <div class="liff-sheet" id="liff-sheet-mount"></div>
         </div>
       </div>
     </section>
 
-    <!-- 右: LIFF 展開後（常時表示で細部を確認） -->
+    <!-- 右：LIFF 本体プレビュー（5タブ＋LINEネイティブ機能すべて操作可能） -->
     <section class="phone-col">
-      <div class="col-label"><strong>2. LIFF を開いた画面</strong><span>文字切れなし・そのまま操作</span></div>
-      <div class="phone is-liff-direct" id="direct-phone">
+      <div class="col-label"><strong>2. LIFF 画面（常時プレビュー）</strong><span>LINE連携ボタンは緑で統一</span></div>
+      <div class="phone is-liff-direct">
         <div class="liff-direct-wrap" id="liff-direct-mount"></div>
       </div>
     </section>
   </main>
 
 <script>
-const INITIAL_PULSE = [
-  {
-    id: 1, kind: "予定の重なり", color: "var(--accent)", time: "12/23 00:10", unseen: true,
-    title: "12/23（今日）20:00 の予定が重複",
-    body: "A: サンプル作業会\nB: プロジェクト第3回月次報告会",
-    detail: "A: サンプル作業会（20:00〜21:00 / 3F会議室）\nB: プロジェクト第3回月次報告会（20:00〜21:00）",
-    actions: [
-      { label: "Aを優先", primary: true, kind: "overlap", keep: "サンプル作業会", drop: "プロジェクト第3回月次報告会" },
-      { label: "Bを優先", kind: "overlap", keep: "プロジェクト第3回月次報告会", drop: "サンプル作業会" },
-      { label: "そのまま", ghost: true, kind: "ignore" },
-    ],
-  },
-  {
-    id: 2, kind: "予定候補", color: "var(--accent)", time: "12/23 00:05", unseen: false,
-    title: "予定候補（12/23(水)）: 定例ミーティング",
-    body: "12/23(水) 19:00–20:00「定例ミーティング」・LINE（チームA）\n重複: 18:30「勉強会」と重なります",
-    detail: "メモ: 次回の定例会が19:00–20:00に確定",
-    actions: [
-      { label: "追加", primary: true, kind: "done", msg: "カレンダーに追加しました" },
-      { label: "日時変更", kind: "done", msg: "日時変更の入力を開きます" },
-      { label: "登録しない", ghost: true, kind: "done", msg: "この予定候補を見送りました" },
-    ],
-  },
-  {
-    id: 3, kind: "期限まもなく", color: "var(--danger)", time: "12/23 00:02", unseen: false,
-    title: "切符の受取を完了する",
-    body: "期限 12/24 12:00・オンライン予約分を受取（支払済）",
-    detail: "予約番号 00000（支払済・受取未）",
-    actions: [
-      { label: "完了", primary: true, kind: "done", msg: "タスクを完了にしました" },
-      { label: "不要", ghost: true, kind: "done", msg: "通知を閉じました" },
-    ],
-  },
-  {
-    id: 4, kind: "体調まとめ", color: "var(--plan)", time: "12/22 09:00", unseen: false,
-    title: "12/22 の睡眠は 5時間35分・スコア 68",
-    body: "HRV 47ms・安静心拍 65・Body Battery 最高 46",
-    detail: "睡眠時間は普段並み、ストレス負荷も落ち着いています。",
-    actions: [
-      { label: "閉じる", ghost: true, kind: "done", msg: "確認済みにしました" },
-    ],
-  },
-];
-
-const INITIAL_APPROVALS = [
-  {
-    id: 101, kind: "メール返信", title: "Re: 12/23 報告会について",
-    body: "宛先: team@example.test\n「本日は作業会を優先するため欠席します。」",
-  },
-  {
-    id: 102, kind: "予定を追加", title: "12/26 19:00 忘年会",
-    body: "12/26(土) 19:00–21:00 / 場所: 河原町",
-  },
-];
-
-const INITIAL_SHIFT = Array.from({ length: 14 }, (_, i) => {
-  const d = i + 6;
-  const mark = [7, 10, 14, 17].includes(d) ? "×" : d === 12 ? "有" : "○";
-  return { day: d, mark };
+const INIT_STATE = () => ({
+  tab: "triage",
+  // 1. さばく（承認待ち＋Pulse統合）
+  approvals: [
+    {
+      id: "a1", kind: "返信の承認（その場編集OK）", title: "Re: 12/23 報告会について",
+      to: "team@example.test",
+      body: "本日は作業会を優先するため欠席します。資料は後ほど確認します。",
+    },
+  ],
+  pulse: [
+    {
+      id: "p1", kind: "予定の重複", color: "var(--accent)", time: "12/23 20:00",
+      title: "12/23（今日）20:00 の予定が重複",
+      body: "A: サンプル作業会\nB: プロジェクト第3回月次報告会",
+      type: "overlap", a: "サンプル作業会", b: "プロジェクト第3回月次報告会",
+    },
+    {
+      id: "p2", kind: "予定候補（その場修正OK）", color: "var(--plan)", time: "12/23 19:00",
+      title: "定例ミーティング",
+      day: "2026-12-23", start: "19:00", end: "20:00", location: "オンライン",
+      source: "LINE（チームA）", conflict: "18:30「勉強会」と重複",
+      type: "event_proposal", editing: false,
+    },
+  ],
+  // 2. 今日（タイムライン + 空き日程LINE送信 + 5秒クイック追加）
+  events: [
+    { time: "15:30", title: "定例ミーティング", tag: "会議室" },
+    { time: "18:30", title: "勉強会", tag: "" },
+    { time: "20:00", title: "サンプル作業会", tag: "優先" },
+  ],
+  freeSlots: [
+    { id: "s1", label: "12/24(木) 10:00〜14:30", selected: true },
+    { id: "s2", label: "12/25(金) 10:00〜19:00", selected: true },
+    { id: "s3", label: "12/26(土) 13:00〜17:00", selected: false },
+  ],
+  quickType: "task",
+  // 3. 受信箱（未対応のみ）
+  inbox: [
+    {
+      id: "m1", source: "Gmail", sender: "佐藤（研究室）", subject: "来週のゼミ発表順について",
+      snippet: "水曜か木曜のどちらが良いか返信いただけますか？",
+    },
+    {
+      id: "m2", source: "Yahoo", sender: "配送お知らせ", subject: "お届け予定日のご案内",
+      snippet: "12/24 午前中にお届け予定です。",
+    },
+    {
+      id: "m3", source: "Gmail", sender: "田中", subject: "忘年会の場所共有",
+      snippet: "河原町のお店で19時予約しました！確認お願いします。",
+    },
+  ],
+  // 4. お金・割り勘
+  balance: 48200,
+  nextBill: "1/12 引落予定 ¥64,000",
+  splitTitle: "忘年会 1次会",
+  splitTotal: 36000,
+  splitPeople: 9,
+  claims: [
+    { id: "c1", name: "忘年会 1次会（他8人分）", amount: 32000, done: false },
+  ],
+  // 5. おうち（Nature Remo）
+  appliances: [
+    { id: "ac", name: "エアコン", state: "暖房 22℃", on: false },
+    { id: "light", name: "リビング照明", state: "全灯", on: false },
+    { id: "tv", name: "テレビ", state: "待機", on: false },
+    { id: "fan", name: "サーキュレーター", state: "弱", on: false },
+  ],
 });
 
-function createLiffApp(mountEl, { closable = false, onClose = null } = {}) {
-  let tab = "pulse";
-  let pulse = structuredClone(INITIAL_PULSE);
-  let approvals = structuredClone(INITIAL_APPROVALS);
-  let shifts = structuredClone(INITIAL_SHIFT);
-  let openDetail = new Set();
+// 左の LINE トークにメッセージを追加するヘルパー
+const chatEl = document.getElementById("line-chat");
+function appendTalkMessage(role, text) {
+  const row = document.createElement("div");
+  row.className = `msg-row ${role === "me" ? "me" : ""}`;
+  if (role === "me") {
+    row.innerHTML = `<div class="bubble-wrap"><div class="bubble"></div></div>`;
+    row.querySelector(".bubble").textContent = text;
+  } else {
+    row.innerHTML = `<div class="bot-ava">暮</div><div class="bubble-wrap"><div class="bot-name">暮らしデスク</div><div class="bubble"></div></div>`;
+    row.querySelector(".bubble").textContent = text;
+  }
+  chatEl.append(row);
+  chatEl.scrollTop = chatEl.scrollHeight;
+}
+
+// トーク側1タップボタン
+document.getElementById("talk-quick-done").addEventListener("click", (e) => {
+  e.currentTarget.disabled = true;
+  document.getElementById("talk-quick-snooze").disabled = true;
+  appendTalkMessage("me", "完了");
+  setTimeout(() => appendTalkMessage("bot", "✓ 「切符の受取を完了する」を完了にしました。\n（1タップで終わる通知は LIFF を開かず完結します）"), 220);
+});
+document.getElementById("talk-quick-snooze").addEventListener("click", (e) => {
+  e.currentTarget.disabled = true;
+  appendTalkMessage("me", "4時間後に再通知");
+  setTimeout(() => appendTalkMessage("bot", "✓ 4時間後に再通知します。"), 220);
+});
+
+function createLiffApp(mountEl, { closable = false, onClose = null, onSendToTalk = null } = {}) {
+  let st = INIT_STATE();
   let toast = null;
   let toastTimer = null;
+  let picker = null; // { title, message, onSent }
 
-  function showToast(msg, extraBtn = null) {
-    toast = { msg, extraBtn };
+  function showToast(msg, action = null) {
+    toast = { msg, action };
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => { toast = null; render(); }, 6000);
+    toastTimer = setTimeout(() => { toast = null; render(); }, 5500);
     render();
+  }
+
+  function openSharePicker(title, message, onSent = null) {
+    picker = { title, message, onSent };
+    render();
+  }
+
+  function sendToTalk(prompt, botReply) {
+    if (onSendToTalk) {
+      onSendToTalk(prompt, botReply);
+    } else {
+      appendTalkMessage("me", prompt);
+      setTimeout(() => appendTalkMessage("bot", botReply), 260);
+      showToast("LINEトークへ送信しました（左の画面を確認）");
+    }
   }
 
   function render() {
@@ -637,194 +773,481 @@ function createLiffApp(mountEl, { closable = false, onClose = null } = {}) {
       <div class="liff-brand">
         <span class="brand-dot"></span>
         <span>暮らしデスク</span>
-        <span class="liff-auth-pill">LINE本人認証済</span>
+        <span class="liff-auth">LINE認証済</span>
       </div>
-      ${closable ? '<button type="button" class="liff-close" aria-label="閉じる">×</button>' : '<span style="font-size:11.5px;color:var(--ink-3);">LIFF</span>'}
+      ${closable ? '<button type="button" class="liff-close" aria-label="閉じる">×</button>' : '<span style="font-size:11px;color:var(--ink-3);">LIFF</span>'}
     `;
     if (closable) top.querySelector(".liff-close").onclick = onClose;
     mountEl.append(top);
-
-    // Tabs
-    const tabs = document.createElement("div");
-    tabs.className = "liff-tabs";
-    const defs = [
-      ["pulse", "Pulse", pulse.length],
-      ["approvals", "承認待ち", approvals.length],
-      ["night", "宿直シフト", 0],
-    ];
-    for (const [id, lbl, cnt] of defs) {
-      const b = document.createElement("button");
-      b.type = "button";
-      b.className = `tab-btn ${tab === id ? "active" : ""}`;
-      b.innerHTML = cnt > 0 ? `${lbl} <span class="tab-badge">${cnt}</span>` : lbl;
-      b.onclick = () => { tab = id; render(); };
-      tabs.append(b);
-    }
-    mountEl.append(tabs);
 
     // Body
     const body = document.createElement("div");
     body.className = "liff-body";
 
-    if (tab === "pulse") {
-      if (!pulse.length) {
-        body.innerHTML = '<div class="empty">未対応の Pulse はすべて片付きました</div>';
-      } else {
-        for (const c of pulse) {
-          const el = document.createElement("article");
-          el.className = `card ${c.unseen ? "unseen" : ""}`;
-          const expanded = openDetail.has(c.id);
-          el.innerHTML = `
-            <div class="card-head">
-              <span class="sq" style="background:${c.color}"></span>
-              <span class="card-kind">${c.kind}</span>
-              <span>${c.time}</span>
-            </div>
-            <div class="card-title">${c.title}</div>
-            <p class="card-body">${c.body}</p>
-            ${expanded && c.detail ? `<div class="card-detail">${c.detail}</div>` : ""}
-            <div class="card-actions"></div>
-          `;
-          const actBox = el.querySelector(".card-actions");
-          for (const a of c.actions) {
-            const btn = document.createElement("button");
-            btn.type = "button";
-            btn.className = `btn ${a.primary ? "primary" : a.ghost ? "ghost" : ""}`;
-            btn.textContent = a.label;
-            btn.onclick = () => {
-              pulse = pulse.filter((x) => x.id !== c.id);
-              if (a.kind === "overlap") {
-                showToast(`「${a.keep}」を優先にしました`, {
-                  label: "欠席連絡を下書き",
-                  onClick: () => showToast(`「${a.drop}」の欠席下書きを承認待ちへ追加しました`),
-                });
-              } else if (a.kind === "ignore") {
-                showToast("この重なりはそのままにして閉じました");
-              } else {
-                showToast(a.msg || "完了しました");
-              }
-            };
-            actBox.append(btn);
-          }
-          if (c.detail) {
-            const detBtn = document.createElement("button");
-            detBtn.type = "button";
-            detBtn.className = "btn ghost";
-            detBtn.textContent = expanded ? "閉じる" : "詳細";
-            detBtn.onclick = () => {
-              if (expanded) openDetail.delete(c.id); else openDetail.add(c.id);
-              render();
-            };
-            actBox.append(detBtn);
-          }
-          body.append(el);
-        }
-      }
-    } else if (tab === "approvals") {
-      if (!approvals.length) {
-        body.innerHTML = '<div class="empty">承認待ちはありません</div>';
-      } else {
-        const bar = document.createElement("div");
-        bar.style.cssText = "display:flex;justify-content:space-between;align-items:center;";
-        bar.innerHTML = `<span style="font-size:12px;color:var(--ink-2);">${approvals.length} 件の提案</span>`;
-        const allReject = document.createElement("button");
-        allReject.type = "button";
-        allReject.className = "btn ghost danger";
-        allReject.textContent = "すべて見送る";
-        allReject.onclick = () => { approvals = []; showToast("承認待ちをすべて見送りました"); };
-        bar.append(allReject);
-        body.append(bar);
-
-        for (const a of approvals) {
-          const el = document.createElement("article");
-          el.className = "card";
-          el.innerHTML = `
-            <div class="card-head"><span class="sq" style="background:var(--accent)"></span><span class="card-kind">${a.kind}</span></div>
-            <div class="card-title">${a.title}</div>
-            <p class="card-body">${a.body}</p>
-            <div class="card-actions"></div>
-          `;
-          const box = el.querySelector(".card-actions");
-          const ok = document.createElement("button");
-          ok.type = "button"; ok.className = "btn primary"; ok.textContent = "承認して実行";
-          ok.onclick = () => { approvals = approvals.filter((x) => x.id !== a.id); showToast(`「${a.title}」を実行しました`); };
-          const ng = document.createElement("button");
-          ng.type = "button"; ng.className = "btn ghost"; ng.textContent = "見送る";
-          ng.onclick = () => { approvals = approvals.filter((x) => x.id !== a.id); showToast("見送りました"); };
-          box.append(ok, ng);
-          body.append(el);
-        }
-      }
-    } else if (tab === "night") {
-      const okCnt = shifts.filter((s) => s.mark === "○").length;
-      const ngCnt = shifts.filter((s) => s.mark === "×").length;
-      const kpi = document.createElement("div");
-      kpi.className = "ns-summary";
-      kpi.innerHTML = `
-        <div class="ns-kpi"><div class="ns-kpi-lbl">出勤可</div><div class="ns-kpi-val" style="color:var(--ok)">${okCnt} 日</div></div>
-        <div class="ns-kpi"><div class="ns-kpi-lbl">希望休 (×)</div><div class="ns-kpi-val" style="color:var(--danger)">${ngCnt} 日</div></div>
-        <div class="ns-kpi"><div class="ns-kpi-lbl">対象期間</div><div class="ns-kpi-val">1月</div></div>
-      `;
-      body.append(kpi);
-
-      const hint = document.createElement("div");
-      hint.style.cssText = "font-size:12px;color:var(--ink-2);";
-      hint.textContent = "日付をタップすると ○（可）→ ×（不可）→ 有（有給）を切り替えられます";
-      body.append(hint);
-
-      const grid = document.createElement("div");
-      grid.className = "ns-grid";
-      for (const wd of ["水", "木", "金", "土", "日", "月", "火"]) {
-        const w = document.createElement("div");
-        w.className = "ns-wd"; w.textContent = wd;
-        grid.append(w);
-      }
-      for (const s of shifts) {
-        const cell = document.createElement("button");
-        cell.type = "button";
-        cell.className = "ns-cell";
-        const cls = s.mark === "○" ? "ok" : s.mark === "×" ? "ng" : "paid";
-        cell.innerHTML = `<span class="ns-day">1/${s.day}</span><span class="ns-mark ${cls}">${s.mark}</span>`;
-        cell.onclick = () => {
-          s.mark = s.mark === "○" ? "×" : s.mark === "×" ? "有" : "○";
-          render();
-        };
-        grid.append(cell);
-      }
-      body.append(grid);
-    }
+    if (st.tab === "triage") renderTriage(body);
+    else if (st.tab === "today") renderToday(body);
+    else if (st.tab === "inbox") renderInbox(body);
+    else if (st.tab === "money") renderMoney(body);
+    else if (st.tab === "home") renderHome(body);
 
     mountEl.append(body);
+
+    // Bottom 5-tab bar
+    const nav = document.createElement("nav");
+    nav.className = "liff-nav";
+    const triageCnt = st.approvals.length + st.pulse.length;
+    const navDefs = [
+      ["triage", "さばく", triageCnt],
+      ["today", "今日", st.events.length],
+      ["inbox", "受信箱", st.inbox.length],
+      ["money", "お金", st.claims.filter((c) => !c.done).length],
+      ["home", "おうち", st.appliances.filter((a) => a.on).length],
+    ];
+    for (const [id, lbl, cnt] of navDefs) {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = `nav-tab ${st.tab === id ? "active" : ""}`;
+      b.innerHTML = `<span>${lbl}</span><span class="nav-dot">${cnt}</span>`;
+      b.onclick = () => { st.tab = id; render(); };
+      nav.append(b);
+    }
+    mountEl.append(nav);
 
     // Toast
     if (toast) {
       const t = document.createElement("div");
       t.className = "toast";
-      t.innerHTML = `<span class="toast-msg">${toast.msg}</span>`;
-      if (toast.extraBtn) {
-        const eb = document.createElement("button");
-        eb.type = "button";
-        eb.className = "btn primary";
-        eb.textContent = toast.extraBtn.label;
-        eb.onclick = toast.extraBtn.onClick;
-        t.append(eb);
+      t.innerHTML = `<span class="toast-msg"></span>`;
+      t.querySelector(".toast-msg").textContent = toast.msg;
+      if (toast.action) {
+        const ab = document.createElement("button");
+        ab.type = "button";
+        ab.className = toast.action.line ? "btn line" : "btn primary";
+        ab.textContent = toast.action.label;
+        ab.onclick = toast.action.onClick;
+        t.append(ab);
       }
       mountEl.append(t);
     }
+
+    // LINE Native ShareTargetPicker simulation
+    if (picker) {
+      const ov = document.createElement("div");
+      ov.className = "picker-overlay";
+      ov.innerHTML = `
+        <div class="picker-sheet">
+          <div class="picker-head">
+            <span>LINE 送信先を選択（shareTargetPicker）</span>
+            <button type="button" class="liff-close" id="close-picker">×</button>
+          </div>
+          <div class="picker-preview"></div>
+          <div class="picker-targets"></div>
+        </div>
+      `;
+      ov.querySelector(".picker-preview").textContent = picker.message;
+      ov.querySelector("#close-picker").onclick = () => { picker = null; render(); };
+      const targets = [
+        ["チームA グループ（6人）", "グループ"],
+        ["忘年会グループ（9人）", "グループ"],
+        ["佐藤さん", "友だち"],
+        ["家族グループ", "グループ"],
+      ];
+      const box = ov.querySelector(".picker-targets");
+      for (const [name, kind] of targets) {
+        const tb = document.createElement("button");
+        tb.type = "button";
+        tb.className = "picker-target";
+        tb.innerHTML = `<span>${name}</span><span style="font-size:11px;color:#4ade80;">送信 (${kind})</span>`;
+        tb.onclick = () => {
+          const sentMsg = picker.message;
+          const cb = picker.onSent;
+          picker = null;
+          if (cb) cb(name);
+          showToast(`「${name}」へ LINE 送信しました`);
+          appendTalkMessage("bot", `✓ LINE 共有完了（送信先: ${name}）\n${sentMsg}`);
+        };
+        box.append(tb);
+      }
+      mountEl.append(ov);
+    }
+  }
+
+  function renderTriage(body) {
+    if (!st.approvals.length && !st.pulse.length) {
+      body.innerHTML = '<div class="empty">さばく項目はすべて片付きました</div>';
+      return;
+    }
+
+    if (st.approvals.length) {
+      const head = document.createElement("div");
+      head.className = "sec-row";
+      head.innerHTML = `<span class="sec-lbl">承認待ち（編集して送信できます）</span>`;
+      body.append(head);
+
+      for (const a of st.approvals) {
+        const card = document.createElement("article");
+        card.className = "card highlight";
+        card.innerHTML = `
+          <div class="card-head"><span class="sq" style="background:var(--accent)"></span><span class="card-kind">${a.kind}</span></div>
+          <div class="card-title">${a.title}</div>
+          <div style="font-size:11.5px;color:var(--ink-3);">宛先: ${a.to}</div>
+          <textarea>${a.body}</textarea>
+          <div class="card-actions"></div>
+        `;
+        const ta = card.querySelector("textarea");
+        ta.oninput = () => { a.body = ta.value; };
+        const acts = card.querySelector(".card-actions");
+
+        const sendBtn = document.createElement("button");
+        sendBtn.type = "button"; sendBtn.className = "btn primary"; sendBtn.textContent = "承認して送信";
+        sendBtn.onclick = () => {
+          st.approvals = st.approvals.filter((x) => x.id !== a.id);
+          showToast(`「${a.title}」を送信しました`);
+        };
+        const dropBtn = document.createElement("button");
+        dropBtn.type = "button"; dropBtn.className = "btn ghost"; dropBtn.textContent = "見送る";
+        dropBtn.onclick = () => {
+          st.approvals = st.approvals.filter((x) => x.id !== a.id);
+          showToast("見送りました");
+        };
+        acts.append(sendBtn, dropBtn);
+        body.append(card);
+      }
+    }
+
+    if (st.pulse.length) {
+      const head = document.createElement("div");
+      head.className = "sec-row";
+      head.innerHTML = `<span class="sec-lbl">Pulse（判断が必要なもの）</span>`;
+      body.append(head);
+
+      for (const p of st.pulse) {
+        const card = document.createElement("article");
+        card.className = "card";
+        if (p.type === "overlap") {
+          card.innerHTML = `
+            <div class="card-head"><span class="sq" style="background:${p.color}"></span><span class="card-kind">${p.kind}</span><span>${p.time}</span></div>
+            <div class="card-title">${p.title}</div>
+            <p class="card-body">${p.body}</p>
+            <div class="card-actions"></div>
+          `;
+          const acts = card.querySelector(".card-actions");
+          for (const [lbl, keep, drop, primary] of [
+            ["Aを優先", p.a, p.b, true],
+            ["Bを優先", p.b, p.a, false],
+          ]) {
+            const b = document.createElement("button");
+            b.type = "button"; b.className = `btn ${primary ? "primary" : ""}`; b.textContent = lbl;
+            b.onclick = () => {
+              st.pulse = st.pulse.filter((x) => x.id !== p.id);
+              showToast(`「${keep}」を優先にしました`, {
+                label: "トークで欠席連絡を作成",
+                line: true,
+                onClick: () => sendToTalk(
+                  `「${drop}」の欠席連絡を下書きして`,
+                  `「${drop}」の欠席連絡案を作りました。承認待ちに入れておきますね。`,
+                ),
+              });
+            };
+            acts.append(b);
+          }
+          const ig = document.createElement("button");
+          ig.type = "button"; ig.className = "btn ghost"; ig.textContent = "そのまま";
+          ig.onclick = () => { st.pulse = st.pulse.filter((x) => x.id !== p.id); showToast("そのままにして閉じました"); };
+          acts.append(ig);
+        } else if (p.type === "event_proposal") {
+          card.innerHTML = `
+            <div class="card-head"><span class="sq" style="background:${p.color}"></span><span class="card-kind">${p.kind}</span></div>
+            <div class="card-title">${p.title}</div>
+            <p class="card-body">${p.day.slice(5)} ${p.start}–${p.end}・${p.source}\n重複: ${p.conflict}</p>
+          `;
+          if (p.editing) {
+            const ed = document.createElement("div");
+            ed.className = "inline-edit";
+            ed.innerHTML = `
+              <input value="${p.title}" placeholder="タイトル" data-f="title">
+              <div class="field-row">
+                <input value="${p.start}" placeholder="開始" data-f="start">
+                <input value="${p.end}" placeholder="終了" data-f="end">
+              </div>
+              <input value="${p.location}" placeholder="場所" data-f="location">
+            `;
+            ed.querySelectorAll("input").forEach((inp) => {
+              inp.oninput = () => { p[inp.dataset.f] = inp.value; };
+            });
+            card.append(ed);
+          }
+          const acts = document.createElement("div");
+          acts.className = "card-actions";
+          const add = document.createElement("button");
+          add.type = "button"; add.className = "btn primary"; add.textContent = p.editing ? "この内容で追加" : "追加";
+          add.onclick = () => {
+            st.events.push({ time: p.start, title: p.title, tag: p.location || "追加済" });
+            st.events.sort((x, y) => x.time.localeCompare(y.time));
+            st.pulse = st.pulse.filter((x) => x.id !== p.id);
+            showToast(`「${p.title}（${p.start}）」をカレンダーに追加しました`);
+          };
+          const editBtn = document.createElement("button");
+          editBtn.type = "button"; editBtn.className = "btn"; editBtn.textContent = p.editing ? "編集を閉じる" : "日時変更";
+          editBtn.onclick = () => { p.editing = !p.editing; render(); };
+          const ng = document.createElement("button");
+          ng.type = "button"; ng.className = "btn ghost"; ng.textContent = "登録しない";
+          ng.onclick = () => { st.pulse = st.pulse.filter((x) => x.id !== p.id); showToast("見送りました"); };
+          acts.append(add, editBtn, ng);
+          card.append(acts);
+        }
+        body.append(card);
+      }
+    }
+  }
+
+  function renderToday(body) {
+    // 1. LINE ネイティブ機能：空き日程を友達・グループへそのまま送る
+    const shareCard = document.createElement("article");
+    shareCard.className = "card line-feature";
+    shareCard.innerHTML = `
+      <div class="card-head">
+        <span class="sq" style="background:var(--line-green)"></span>
+        <span class="card-kind">空き日程シェア</span>
+        <span class="line-pill">LINE限定</span>
+      </div>
+      <div class="card-title">カレンダーの空き候補を友達に送る</div>
+      <div class="slot-chips"></div>
+      <div class="card-actions"></div>
+    `;
+    const chips = shareCard.querySelector(".slot-chips");
+    for (const s of st.freeSlots) {
+      const c = document.createElement("button");
+      c.type = "button";
+      c.className = `slot-chip ${s.selected ? "selected" : ""}`;
+      c.textContent = s.label;
+      c.onclick = () => { s.selected = !s.selected; render(); };
+      chips.append(c);
+    }
+    const shareBtn = document.createElement("button");
+    shareBtn.type = "button";
+    shareBtn.className = "btn line";
+    shareBtn.textContent = "選んだ空き日程をLINEで送る";
+    shareBtn.onclick = () => {
+      const picked = st.freeSlots.filter((s) => s.selected).map((s) => `・${s.label}`);
+      if (!picked.length) { showToast("候補を1つ以上選んでください"); return; }
+      openSharePicker(
+        "空き日程を送る",
+        `直近だとこのあたり空いてます！\n${picked.join("\n")}\n都合いい日ある？`,
+      );
+    };
+    shareCard.querySelector(".card-actions").append(shareBtn);
+    body.append(shareCard);
+
+    // 2. 5秒クイック追加
+    const qa = document.createElement("article");
+    qa.className = "card";
+    qa.innerHTML = `
+      <div class="card-head"><span class="sq" style="background:var(--accent)"></span><span class="card-kind">5秒クイック追加</span></div>
+      <div class="field-row">
+        <select id="q-type" style="width:105px;flex:none;">
+          <option value="task" ${st.quickType === "task" ? "selected" : ""}>やること</option>
+          <option value="event" ${st.quickType === "event" ? "selected" : ""}>予定</option>
+          <option value="remind" ${st.quickType === "remind" ? "selected" : ""}>リマインダー</option>
+        </select>
+        <input id="q-text" placeholder="例: 18時に牛乳を買う / 明日14時 歯医者">
+      </div>
+      <div class="card-actions"><button type="button" class="btn primary" id="q-add">追加する</button></div>
+    `;
+    qa.querySelector("#q-type").onchange = (e) => { st.quickType = e.target.value; };
+    qa.querySelector("#q-add").onclick = () => {
+      const val = qa.querySelector("#q-text").value.trim();
+      if (!val) return;
+      if (st.quickType === "event") {
+        st.events.push({ time: "14:00", title: val, tag: "追加" });
+        st.events.sort((x, y) => x.time.localeCompare(y.time));
+        showToast(`予定「${val}」を追加しました`);
+      } else {
+        showToast(`${st.quickType === "remind" ? "リマインダー" : "やること"}「${val}」を登録しました`);
+      }
+      render();
+    };
+    body.append(qa);
+
+    // 3. 今日の予定
+    const tl = document.createElement("article");
+    tl.className = "card";
+    tl.innerHTML = `<div class="card-head"><span class="sq" style="background:var(--plan)"></span><span class="card-kind">今日の予定（12/23）</span></div>`;
+    for (const ev of st.events) {
+      const row = document.createElement("div");
+      row.className = "tl-item";
+      row.innerHTML = `<span class="tl-time">${ev.time}</span><span class="tl-title">${ev.title}</span><span class="tl-tag">${ev.tag}</span>`;
+      tl.append(row);
+    }
+    body.append(tl);
+  }
+
+  function renderInbox(body) {
+    if (!st.inbox.length) {
+      body.innerHTML = '<div class="empty">未対応のメールはありません</div>';
+      return;
+    }
+    for (const m of st.inbox) {
+      const card = document.createElement("article");
+      card.className = "card";
+      card.innerHTML = `
+        <div class="card-head"><span class="sq" style="background:var(--plan)"></span><span class="card-kind">${m.source}</span><span>${m.sender}</span></div>
+        <div class="card-title">${m.subject}</div>
+        <p class="card-body">${m.snippet}</p>
+        <div class="card-actions"></div>
+      `;
+      const acts = card.querySelector(".card-actions");
+      const ok = document.createElement("button");
+      ok.type = "button"; ok.className = "btn primary"; ok.textContent = "対応済み";
+      ok.onclick = () => { st.inbox = st.inbox.filter((x) => x.id !== m.id); showToast("対応済みにしました"); };
+      const reply = document.createElement("button");
+      reply.type = "button"; reply.className = "btn line"; reply.textContent = "トークで返信案作成";
+      reply.onclick = () => sendToTalk(
+        `「${m.subject}」（${m.sender}）の返信案を作って`,
+        `「${m.subject}」の返信下書きを作成して、LIFF の「さばく」に承認待ちを追加しました。`,
+      );
+      const ng = document.createElement("button");
+      ng.type = "button"; ng.className = "btn ghost"; ng.textContent = "不要";
+      ng.onclick = () => { st.inbox = st.inbox.filter((x) => x.id !== m.id); showToast("不要にしました"); };
+      acts.append(ok, reply, ng);
+      body.append(card);
+    }
+  }
+
+  function renderMoney(body) {
+    const kpi = document.createElement("div");
+    kpi.className = "kpi-row";
+    kpi.innerHTML = `
+      <div class="kpi"><div class="kpi-lbl">現在残高</div><div class="kpi-val">¥${st.balance.toLocaleString("ja-JP")}</div></div>
+      <div class="kpi"><div class="kpi-lbl">次回引落</div><div class="kpi-val" style="font-size:13px;color:var(--accent);">${st.nextBill}</div></div>
+    `;
+    body.append(kpi);
+
+    // LINE ネイティブ：割り勘計算 → 記録＆グループへそのまま送信
+    const per = st.splitPeople > 0 ? Math.ceil(st.splitTotal / st.splitPeople / 100) * 100 : 0;
+    const sp = document.createElement("article");
+    sp.className = "card line-feature";
+    sp.innerHTML = `
+      <div class="card-head">
+        <span class="sq" style="background:var(--line-green)"></span>
+        <span class="card-kind">飲み会・割り勘シェア</span>
+        <span class="line-pill">LINE限定</span>
+      </div>
+      <div class="card-title">1人あたり ¥${per.toLocaleString("ja-JP")}（${st.splitPeople}人）</div>
+      <div class="inline-edit">
+        <input id="sp-title" value="${st.splitTitle}" placeholder="内容（例: 忘年会 1次会）">
+        <div class="field-row">
+          <input id="sp-total" type="number" value="${st.splitTotal}" placeholder="合計金額">
+          <input id="sp-ppl" type="number" value="${st.splitPeople}" placeholder="人数" style="width:90px;flex:none;">
+        </div>
+      </div>
+      <div class="card-actions"></div>
+    `;
+    sp.querySelector("#sp-title").oninput = (e) => { st.splitTitle = e.target.value; };
+    sp.querySelector("#sp-total").oninput = (e) => { st.splitTotal = Number(e.target.value) || 0; render(); };
+    sp.querySelector("#sp-ppl").oninput = (e) => { st.splitPeople = Math.max(1, Number(e.target.value) || 1); render(); };
+
+    const acts = sp.querySelector(".card-actions");
+    const shareBtn = document.createElement("button");
+    shareBtn.type = "button"; shareBtn.className = "btn line"; shareBtn.textContent = "記録してLINEグループに送る";
+    shareBtn.onclick = () => {
+      const others = Math.max(0, st.splitPeople - 1);
+      const claimAmt = per * others;
+      openSharePicker(
+        "割り勘を送る",
+        `今日の「${st.splitTitle}」の会計です！\n合計 ¥${st.splitTotal.toLocaleString("ja-JP")}（${st.splitPeople}人）\n→ 1人 ¥${per.toLocaleString("ja-JP")} お願いします🙏`,
+        () => {
+          if (others > 0) {
+            st.claims.unshift({ id: `c${Date.now()}`, name: `${st.splitTitle}（他${others}人分）`, amount: claimAmt, done: false });
+          }
+        },
+      );
+    };
+    const saveOnly = document.createElement("button");
+    saveOnly.type = "button"; saveOnly.className = "btn"; saveOnly.textContent = "メモだけ残す";
+    saveOnly.onclick = () => {
+      st.claims.unshift({ id: `c${Date.now()}`, name: `${st.splitTitle}（他${Math.max(1, st.splitPeople - 1)}人分）`, amount: per * Math.max(1, st.splitPeople - 1), done: false });
+      showToast("未回収メモに追加しました");
+    };
+    acts.append(shareBtn, saveOnly);
+    body.append(sp);
+
+    // 未回収リスト
+    const listCard = document.createElement("article");
+    listCard.className = "card";
+    listCard.innerHTML = `<div class="card-head"><span class="sq" style="background:var(--accent)"></span><span class="card-kind">未回収の立て替え</span></div>`;
+    const activeClaims = st.claims.filter((c) => !c.done);
+    if (!activeClaims.length) {
+      listCard.innerHTML += `<p class="card-body">未回収はありません</p>`;
+    } else {
+      for (const c of activeClaims) {
+        const row = document.createElement("div");
+        row.className = "tl-item";
+        row.innerHTML = `<span class="tl-title">${c.name}</span><span style="font-weight:600;">¥${c.amount.toLocaleString("ja-JP")}</span>`;
+        const b = document.createElement("button");
+        b.type = "button"; b.className = "btn ghost"; b.textContent = "回収済";
+        b.onclick = () => { c.done = true; showToast("回収済みにしました"); };
+        row.append(b);
+        listCard.append(row);
+      }
+    }
+    body.append(listCard);
+  }
+
+  function renderHome(body) {
+    // 帰宅マクロ + LINE 連絡
+    const macro = document.createElement("article");
+    macro.className = "card line-feature";
+    macro.innerHTML = `
+      <div class="card-head">
+        <span class="sq" style="background:var(--line-green)"></span>
+        <span class="card-kind">帰宅ワンタップ</span>
+        <span class="line-pill">LINE限定</span>
+      </div>
+      <div class="card-title">もうすぐ帰宅（エアコン＋照明をまとめてON）</div>
+      <p class="card-body">最寄り駅に着いたときに 1 タップで部屋を暖め、必要なら「これから帰るよ」を LINE 送信できます。</p>
+      <div class="card-actions"></div>
+    `;
+    const mActs = macro.querySelector(".card-actions");
+    const homeBtn = document.createElement("button");
+    homeBtn.type = "button"; homeBtn.className = "btn primary"; homeBtn.textContent = "エアコン＋照明をON";
+    homeBtn.onclick = () => {
+      st.appliances.forEach((a) => { if (a.id === "ac" || a.id === "light") a.on = true; });
+      showToast("エアコン（暖房22℃）と照明をONにしました", {
+        label: "「帰るよ」をLINE送信",
+        line: true,
+        onClick: () => openSharePicker("帰宅連絡", "いま最寄り着いた！あと10分くらいで帰るよ〜"),
+      });
+    };
+    const msgBtn = document.createElement("button");
+    msgBtn.type = "button"; msgBtn.className = "btn line"; msgBtn.textContent = "帰宅連絡をLINEで送る";
+    msgBtn.onclick = () => openSharePicker("帰宅連絡", "これから帰るよ！あと20分くらいで着きます");
+    mActs.append(homeBtn, msgBtn);
+    body.append(macro);
+
+    const grid = document.createElement("div");
+    grid.className = "home-grid";
+    for (const ap of st.appliances) {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = `appliance ${ap.on ? "is-on" : ""}`;
+      b.innerHTML = `
+        <span class="appliance-name">${ap.name}</span>
+        <span class="appliance-state">${ap.on ? `ON（${ap.state}）` : "OFF"}</span>
+      `;
+      b.onclick = () => {
+        ap.on = !ap.on;
+        showToast(`${ap.name}を ${ap.on ? "ON" : "OFF"} にしました`);
+      };
+      grid.append(b);
+    }
+    body.append(grid);
   }
 
   render();
   return {
-    setTab(next) { tab = next; render(); },
-    reset() {
-      pulse = structuredClone(INITIAL_PULSE);
-      approvals = structuredClone(INITIAL_APPROVALS);
-      shifts = structuredClone(INITIAL_SHIFT);
-      openDetail = new Set();
-      toast = null;
-      tab = "pulse";
-      render();
-    },
+    setTab(t) { st.tab = t; render(); },
+    reset() { st = INIT_STATE(); toast = null; picker = null; render(); },
   };
 }
 
@@ -832,6 +1255,11 @@ const backdrop = document.getElementById("liff-backdrop");
 const sheetApp = createLiffApp(document.getElementById("liff-sheet-mount"), {
   closable: true,
   onClose: () => backdrop.classList.remove("is-open"),
+  onSendToTalk: (prompt, botReply) => {
+    backdrop.classList.remove("is-open");
+    appendTalkMessage("me", prompt);
+    setTimeout(() => appendTalkMessage("bot", botReply), 260);
+  },
 });
 const directApp = createLiffApp(document.getElementById("liff-direct-mount"));
 
@@ -844,7 +1272,7 @@ document.querySelectorAll("[data-open-liff]").forEach((btn) => {
 backdrop.addEventListener("click", (e) => {
   if (e.target === backdrop) backdrop.classList.remove("is-open");
 });
-document.getElementById("reset-btn").addEventListener("click", () => {
+document.getElementById("reset-all").addEventListener("click", () => {
   sheetApp.reset();
   directApp.reset();
   backdrop.classList.remove("is-open");
